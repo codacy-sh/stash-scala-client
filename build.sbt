@@ -38,6 +38,7 @@ addCrossAlias("test")
 addCrossAlias("it:test")
 addCrossAlias("publishLocal")
 addCrossAlias("publishSigned")
+addCrossAlias("publish")
 
 ThisBuild / scalaVersion := scala212
 
@@ -77,6 +78,7 @@ val stashScalaClient = project
       )
     ),
     pgpPassphrase := Option(System.getenv("SONATYPE_GPG_PASSPHRASE")).map(_.toCharArray),
-    publicMvnPublish
+    // Codacy's private S3 Maven (s3://private.mvn.codacy.com): Codacy stopped publishing to Maven Central on 2026-10-31
+    privateMvnPublish
   )
   .settings(name := s"${name.value}_playjson${playSuffix(playJsonVersion.value)}")
